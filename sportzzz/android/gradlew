@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+v=$(cat gradle/version)
+dir="${GRADLE_USER_HOME:-$HOME/.gradle}/sportzzz"
+exe="$dir/gradle-$v/bin/gradle"
+if [ ! -x "$exe" ]; then
+  mkdir -p "$dir"
+  url=https://services.gradle.org/distributions/gradle-$v-bin.zip
+  curl -fsSL "$url" -o "$dir/dist.zip"
+  sum=$(curl -fsSL "$url.sha256")
+  printf '%s  %s\n' "$sum" "$dir/dist.zip" | shasum -a 256 -c -
+  unzip -qo "$dir/dist.zip" -d "$dir"
+fi
+exec "$exe" "$@"

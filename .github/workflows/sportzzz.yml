@@ -1,0 +1,64 @@
+name: Sportzzz debug build
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*-alpha.*'
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build, test and verify APK
+        working-directory: sportzzz/android
+        run: ./build-debug.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sportzzz-debug
+          path: sportzzz/android/Sportzzz-debug.apk
+          if-no-files-found: error
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check online backend with mock responses
+        working-directory: sportzzz/backend
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup component add clippy rustfmt
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+          cargo build
+  prerelease:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [android, rust]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Sportzzz-debug
+      - name: Publish signed debug APK as a test build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -eu
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          mv Sportzzz-debug.apk Sportzzz.apk
+          sha256sum Sportzzz.apk > SHA256SUMS.txt
+          gh release create "$TAG" Sportzzz.apk SHA256SUMS.txt \
+            --verify-tag --prerelease --title "Sportzzz $TAG" \
+            --notes "Android 8+ test build. Download Sportzzz.apk below. Opens in demo mode with simulated scores. Real feeds require a configured backend. Debug signing keys can change between builds, so a reinstall may be required."
