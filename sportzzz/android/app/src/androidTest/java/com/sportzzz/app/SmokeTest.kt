@@ -15,7 +15,7 @@ class SmokeTest {
     @get:Rule val ui=createComposeRule()
     @Test fun tabs() {
         lateinit var vm:SportsVM
-        ui.runOnIdle {vm=SportsVM(Repository(fixture={"[]"}),flowOf(Preferences()),{})}
+        ui.runOnIdle {vm=SportsVM(Repository(fixture={"[]"}),flowOf(Preferences(demo=true)),{})}
         ui.setContent {SportTheme {SportApp(vm)}}
         ui.waitUntil(5000){!vm.state.value.loading}
         ui.onNodeWithText("DEMO").assertExists()

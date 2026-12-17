@@ -19,7 +19,14 @@ class Settings(private val context:Context) {
     private val sport=stringPreferencesKey("sport")
     private val interval=intPreferencesKey("interval")
     val flow=context.storage.data.map {
-        Preferences(it[demo]?:true,it[url].orEmpty(),it[zone]?:"Asia/Kolkata",it[sport]?:"all",it[interval]?:60)
+        val defaults = Preferences()
+        defaults.copy(
+            demo = it[demo] ?: defaults.demo,
+            url = it[url].orEmpty().ifBlank { defaults.url },
+            zone = it[zone] ?: defaults.zone,
+            sport = it[sport] ?: defaults.sport,
+            interval = it[interval] ?: defaults.interval
+        )
     }
     suspend fun save(p:Preferences) {
         context.storage.edit {

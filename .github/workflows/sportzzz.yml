@@ -61,4 +61,4 @@ jobs:
           sha256sum Sportzzz.apk > SHA256SUMS.txt
           gh release create "$TAG" Sportzzz.apk SHA256SUMS.txt \
             --verify-tag --prerelease --title "Sportzzz $TAG" \
-            --notes "Android 8+ test build. Download Sportzzz.apk below. Opens in demo mode with simulated scores. Real feeds require a configured backend. Debug signing keys can change between builds, so a reinstall may be required."
+            --notes "Android 8+ test build. Download Sportzzz.apk below. New installs connect automatically to the hosted sports feed. Debug signing keys can change between builds, so a reinstall may be required."

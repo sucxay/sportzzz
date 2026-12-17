@@ -52,7 +52,9 @@ private val tabs=linkedMapOf("Home" to Icons.Rounded.Home,"Live" to Icons.Rounde
     LaunchedEffect(lifecycle,route,prefs) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if(!prefs.demo) {
-                if(Instant.now().epochSecond-vm.state.value.checked>=prefs.interval)vm.refresh()
+                // The ViewModel owns the first request once DataStore has loaded.
+                val lastCheck = vm.state.value.checked
+                if(lastCheck > 0 && Instant.now().epochSecond-lastCheck>=prefs.interval) vm.refresh()
                 while(route=="Live"||route.startsWith("event/")) {
                     delay(prefs.interval*1000L)
                     vm.refresh()

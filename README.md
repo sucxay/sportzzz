@@ -2,7 +2,7 @@
 
 Never miss the action.
 
-Native Android sports dashboard for Formula 1, UFC and NBA with a Rust API. The app starts in **demo mode** with simulated scores.
+Native Android sports dashboard for Formula 1, UFC and NBA with a Rust API. New installs connect automatically to https://sportzzz-gu1p.onrender.com/. Choose **Use demo** in Settings for simulated scores.
 
 ## Android downloads
 

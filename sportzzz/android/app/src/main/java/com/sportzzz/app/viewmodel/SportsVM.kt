@@ -10,7 +10,7 @@ import retrofit2.HttpException
 import java.time.Instant
 
 data class ScreenState(val prefs:Preferences=Preferences(),val feed:Feed?=null,
-    val loading:Boolean=true,val error:String?=null,val checked:Long=0)
+    val preferencesLoaded:Boolean=false,val loading:Boolean=true,val error:String?=null,val checked:Long=0)
 class SportsVM(private val repo:Repository, preferences:Flow<Preferences>,
     private val persist:suspend (Preferences)->Unit):ViewModel() {
     private val mutable=MutableStateFlow(ScreenState())
@@ -22,7 +22,7 @@ class SportsVM(private val repo:Repository, preferences:Flow<Preferences>,
                 val old=mutable.value
                 if(old.checked==0L || old.prefs.demo!=p.demo || old.prefs.url!=p.url) {
                     job?.cancel()
-                    mutable.value=ScreenState(p)
+                    mutable.value=ScreenState(p, preferencesLoaded=true)
                     refresh(true)
                 } else mutable.value=old.copy(prefs=p)
             }
@@ -30,7 +30,7 @@ class SportsVM(private val repo:Repository, preferences:Flow<Preferences>,
     }
     fun save(p:Preferences) { viewModelScope.launch { persist(p) } }
     fun refresh(force:Boolean=false) {
-        if(!force && job?.isActive==true) return
+        if(!mutable.value.preferencesLoaded || (!force && job?.isActive==true)) return
         job=viewModelScope.launch {
             val old=mutable.value
             mutable.update { it.copy(loading=true) }

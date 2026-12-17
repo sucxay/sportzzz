@@ -2,7 +2,7 @@
 
 Never miss the action.
 
-Native Kotlin and Compose app for Android 8.0 or newer. The Rust service combines Formula 1, UFC and NBA data. The app opens in **DEMO** mode with nine simulated events, including fictional live scores. These fixtures are anchored to app startup. Server demo fixtures are anchored to server startup. They do not advance like a real game.
+Native Kotlin and Compose app for Android 8.0 or newer. The Rust service combines Formula 1, UFC and NBA data. New installs connect to https://sportzzz-gu1p.onrender.com/ automatically. Existing installations keep saved settings. Select **Use Sportzzz server** in Settings to return to the default. Optional **DEMO** mode provides nine simulated events, including fictional live scores. These fixtures are anchored to app startup. Server demo fixtures are anchored to server startup. They do not advance like a real game.
 
 ## Build on an Apple Silicon Mac
 

@@ -33,7 +33,7 @@ class MainActivity:ComponentActivity() {
                 val state by vm.state.collectAsState()
                 Box(Modifier.fillMaxSize()) {
                     SportApp(vm)
-                    AnimatedVisibility(state.loading&&state.feed==null&&state.error==null&&state.prefs.demo,
+                    AnimatedVisibility(!state.preferencesLoaded,
                         exit=fadeOut()+scaleOut(targetScale=1.08f)) {
                         Column(Modifier.fillMaxSize().background(Ink),horizontalAlignment=Alignment.CenterHorizontally,
                             verticalArrangement=Arrangement.Center) {

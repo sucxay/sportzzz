@@ -1,6 +1,6 @@
 # Provider setup and limits
 
-The Android app uses local fixtures until you select Connect. The backend separately defaults to DEMO=true. Set DEMO=false for real feeds. Missing keys leave the affected sport unavailable. The server never replaces a failed provider with simulated scores.
+The Android app connects to https://sportzzz-gu1p.onrender.com/ by default. Settings → Use demo switches to local fixtures. The backend separately defaults to DEMO=true. Set DEMO=false for real feeds. Missing keys leave the affected sport unavailable. The server never replaces a failed provider with simulated scores.
 
 ## Formula 1
 

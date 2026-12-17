@@ -15,7 +15,13 @@ interface Api {
 }
 object Network {
     val codec=Json { ignoreUnknownKeys=true }
-    private val client by lazy { OkHttpClient.Builder().callTimeout(25,TimeUnit.SECONDS).build() }
+    // Allow the hosted service to wake up after a period of inactivity.
+    private val client by lazy {
+        OkHttpClient.Builder()
+            .readTimeout(75, TimeUnit.SECONDS)
+            .callTimeout(90, TimeUnit.SECONDS)
+            .build()
+    }
     fun api(url:String):Api = Retrofit.Builder().baseUrl(url.trimEnd('/')+"/").client(client)
         .addConverterFactory(codec.asConverterFactory("application/json".toMediaType()))
         .build().create(Api::class.java)

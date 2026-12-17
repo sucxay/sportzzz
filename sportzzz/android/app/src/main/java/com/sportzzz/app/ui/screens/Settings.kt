@@ -9,6 +9,7 @@ import androidx.compose.ui.*
 import androidx.compose.ui.unit.*
 import com.sportzzz.app.BuildConfig
 import com.sportzzz.app.data.model.Preferences
+import com.sportzzz.app.data.model.DEFAULT_BACKEND_URL
 import com.sportzzz.app.ui.components.*
 import com.sportzzz.app.ui.theme.*
 import com.sportzzz.app.viewmodel.ScreenState
@@ -41,6 +42,12 @@ import java.time.ZoneId
                 Text("Connect")
             }
             OutlinedButton(onClick={save(p.copy(demo=true))},enabled=!p.demo){Text("Use demo")}
+        }
+        if (p.demo || url != DEFAULT_BACKEND_URL) {
+            TextButton(onClick = {
+                url = DEFAULT_BACKEND_URL
+                save(p.copy(demo = false, url = DEFAULT_BACKEND_URL))
+            }) { Text("Use Sportzzz server") }
         }
         Text("F1 schedules and latest result. NBA scores and UFC listings require a server key. Live F1 timing is unavailable.",color=Muted,fontSize=14.sp)
         SectionHeader("Default sport")
